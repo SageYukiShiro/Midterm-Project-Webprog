@@ -32,22 +32,8 @@ $ghost-swing: -62, 48, -36, 70, -80, 30;
   }
 }
 
-.deck-intro {
-  text-align: center;
-
-  h1 {
-    font-size: clamp(2rem, 6vw, 3.2rem);
-    margin: 6px 0 12px;
-
-    em {
-      color: var(--accent);
-      font-style: normal;
-    }
-  }
-}
-
 // The table is the stage the cards are dealt onto.
-.table {
+.spread-table {
   position: relative;
   height: calc(var(--card-w) * var(--card-ratio) + 70px);
   margin: 40px 0 10px;
@@ -199,38 +185,6 @@ $ghost-swing: -62, 48, -36, 70, -80, 30;
   letter-spacing: 2px;
   text-transform: uppercase;
   color: #8a2f7a;
-}
-
-// --- Panel: the picked card's text ----------------------------------------------
-.panels {
-  max-width: 760px;
-  min-height: 200px;
-  margin: 36px auto 0;
-}
-
-.panel {
-  padding: 30px 32px;
-  background: var(--ink-2);
-  border: 1px solid var(--accent);
-  border-radius: 22px;
-  box-shadow: 0 20px 50px rgb(var(--shadow-rgb) / 0.4);
-  animation: rise 0.6s ease-out both;
-
-  h2 {
-    font-size: 1.7rem;
-    margin: 6px 0 10px;
-  }
-
-  @include phone {
-    padding: 24px 20px;
-  }
-}
-
-.reshuffle {
-  margin-top: 26px;
-  text-align: center;
-  font-family: "Courier New", monospace;
-  font-size: 0.85rem;
 }
 
 // --- Shuffle animations ----------------------------------------------------------

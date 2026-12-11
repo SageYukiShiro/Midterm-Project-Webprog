@@ -4,8 +4,8 @@ import { forwardRef } from "react";
 const Field = forwardRef(function Field({ label, id, ...inputProps }, ref) {
   return (
     <div>
-      <label htmlFor={id}>{label}</label>
-      <input id={id} ref={ref} {...inputProps} />
+      <label className="field-label" htmlFor={id}>{label}</label>
+      <input className="field" id={id} ref={ref} {...inputProps} />
     </div>
   );
 });

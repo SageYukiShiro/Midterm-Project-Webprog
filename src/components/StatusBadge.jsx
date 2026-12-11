@@ -13,12 +13,12 @@ class StatusBadge extends Component {
     return (
       <button
         type="button"
-        className="status-badge"
+        className="mb-4 inline-flex cursor-pointer items-center gap-2 rounded-full border border-dashed border-accent-2 px-3.5 py-1.5 font-mono text-xs text-accent-2"
         onClick={this.toggle}
         aria-pressed={showStanding}
         title="Tap to flip"
       >
-        <span className="status-badge__dot" aria-hidden="true" />
+        <span className="size-2 rounded-full bg-current" aria-hidden="true" />
         {showStanding ? "3rd year · by standing" : "4th year · enrolled"} · {school}
       </button>
     );

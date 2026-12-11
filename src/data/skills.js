@@ -6,6 +6,7 @@ export const skillGroups = [
       { name: "HTML & CSS", label: "Strong", level: 90 },
       { name: "Web design", label: "Solid", level: 80 },
       { name: "JavaScript", label: "Solid", level: 80 },
+      { name: "React & Tailwind CSS", label: "Growing", level: 65 },
       { name: "Real-time web apps", label: "Growing", level: 70 },
       { name: "AI feature integration (chatbots)", label: "Growing", level: 65 },
     ],

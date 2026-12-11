@@ -16,8 +16,8 @@ export const cards = [
       title: "Profile",
       text: "Howdy, I'm Claude Jared Yriarte, you can call me CJ or Sage. I'm a 4th year student at APC with a knack for technology and creatives, and I shifted to IT to build a better route for my story.",
       tags: ["BSIT", "Asia Pacific College", "Writer + Dev"],
-      to: "/profile",
-      cta: "Open my profile",
+      to: "/about",
+      cta: "Read about me",
     },
   },
   {
@@ -47,8 +47,8 @@ export const cards = [
     panel: {
       eyebrow: "III · The Empress",
       title: "Projects",
-      text: "Things I've made: a real-time pixel canvas, a travel agency site, a pixel space shooter on the cloud, an Arduino smart lock, and a universe called Izumi's Saga.",
-      tags: ["Ram/Sketch Place", "SkySurfers", "Weltraum Kaiju", "SALA", "Izumi's Saga"],
+      text: "Things I've made and am making: web apps, a cloud space shooter, an Arduino smart lock, stories, and a dating sim still in the works.",
+      tags: ["Tech Haven", "Ram/Sketch Place", "SkySurfers", "Weltraum Kaiju", "SALA", "Amorte"],
       to: "/projects",
       cta: "Browse my projects",
     },

@@ -1,0 +1,110 @@
+/* Tailwind CSS v4. Color tokens below are swapped by data-theme, so every utility
+   such as bg-ink or text-accent follows dark / light mode automatically. */
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-mist: var(--mist);
+  --color-glow: var(--glow);
+  --color-lift: var(--lift);
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: "Courier New", ui-monospace, monospace;
+  --animate-rise: rise 0.5s ease-out both;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes grow {
+    from { width: 0; }
+  }
+}
+
+/* 1. THEME TOKENS ---------------------------------------------------------- */
+:root {
+  --ink: #120826; /* page background */
+  --ink-2: #1d1038; /* card and panel background */
+  --paper: #f4ecff; /* main text */
+  --accent: #c58cff; /* main accent */
+  --accent-2: #ff7ac8; /* second accent */
+  --mist: #a99bd0; /* muted text */
+  --glow: #3a1c6e; /* the glow at the top of the page */
+  --lift: #2e1a5c; /* contact card gradient start */
+
+  /* The same colors as bare "r g b" so we can write rgb(var(--accent-rgb) / 0.25). */
+  --ink-rgb: 18 8 38;
+  --accent-rgb: 197 140 255;
+  --mist-rgb: 169 155 208;
+  --shadow-rgb: 0 0 0;
+
+  --color-scheme: dark;
+  --radius: 18px;
+
+  /* Tarot card size. Change --card-w and the cards, table and spread all rescale. */
+  --card-w: clamp(120px, 19vw, 190px);
+  --card-ratio: 1.7; /* height = width x ratio */
+}
+
+/* The light "dawn" theme: same structure, only the tokens change. */
+:root[data-theme="dawn"] {
+  --ink: #f6efff;
+  --ink-2: #ffffff;
+  --paper: #1d1038;
+  --accent: #7a35c9;
+  --accent-2: #c2307f;
+  --mist: #5e4f87;
+  --glow: #e3d0ff;
+  --lift: #ece0ff;
+
+  --ink-rgb: 246 239 255;
+  --accent-rgb: 122 53 201;
+  --mist-rgb: 94 79 135;
+  --shadow-rgb: 60 30 100;
+
+  --color-scheme: light;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; color-scheme: var(--color-scheme); }
+  body {
+    @apply min-h-screen bg-ink pb-28 font-serif leading-relaxed text-paper sm:pb-24;
+    background: radial-gradient(circle at 20% 0%, var(--glow) 0%, var(--ink) 55%) fixed;
+  }
+  h1, h2, h3 { @apply leading-tight tracking-wide; }
+  a { @apply text-accent underline underline-offset-4; }
+  button, select, label { @apply cursor-pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+
+/* Patterns repeated across many components. */
+@layer components {
+  .btn {
+    @apply inline-block cursor-pointer rounded-full border-[1.5px] border-accent px-6 py-2.5 font-mono text-sm text-accent no-underline transition hover:-translate-y-0.5 hover:bg-accent hover:text-ink disabled:cursor-wait disabled:opacity-60;
+  }
+  .btn-solid { @apply bg-accent text-ink hover:bg-transparent hover:text-accent; }
+  .card { @apply rounded-2xl border border-mist/20 bg-ink-2 p-6; }
+  .card-title { @apply mb-2 font-mono text-sm uppercase tracking-widest text-accent; }
+  .tag { @apply inline-block rounded-full bg-accent/10 px-2.5 py-0.5 font-mono text-xs text-accent; }
+  .chip { @apply cursor-pointer rounded-full border border-accent/45 px-4 py-1.5 font-mono text-xs text-paper transition hover:border-accent aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-ink; }
+  .eyebrow { @apply font-mono text-sm uppercase tracking-[3px] text-accent-2; }
+  .lead { @apply mb-2 max-w-[62ch] text-mist; }
+  .heading {
+    @apply mb-6 text-3xl font-bold after:mt-2.5 after:block after:h-[3px] after:w-16 after:rounded after:bg-linear-to-r after:from-accent after:to-accent-2 after:content-[''];
+  }
+  .field-label { @apply block font-mono text-xs uppercase text-mist; }
+  .field { @apply mt-1.5 w-full rounded-xl border border-mist/30 bg-ink-2 px-3.5 py-3 font-serif text-base normal-case text-paper focus:border-accent focus:ring-3 focus:ring-accent/20 focus:outline-none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}

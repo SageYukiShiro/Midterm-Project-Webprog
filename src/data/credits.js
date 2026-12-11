@@ -11,18 +11,21 @@ export const libraries = [
   { name: "React 18", use: "UI components, hooks, portals, Suspense", url: "https://react.dev" },
   { name: "React Router 6", use: "Page routing (HashRouter, so it works on any static host)", url: "https://reactrouter.com" },
   { name: "Vite", use: "Dev server and build", url: "https://vite.dev" },
+  { name: "Tailwind CSS 4", use: "Layout and styling utilities", url: "https://tailwindcss.com" },
+  { name: "Cloud Firestore", use: "Stores the tarot guestbook comments", url: "https://firebase.google.com/docs/firestore" },
   { name: "Sass", use: "Tarot spread styling (variables, maps, mixins)", url: "https://sass-lang.com" },
 ];
 
 export const imageCredits = [
-  "Profile photo and project screenshots: my own.",
+  "Profile photo and screenshots of my projects: my own captures.",
+  "Artwork and product images visible inside project screenshots belong to their original owners.",
   "Everything else on the site is original to this project. Anything not mine is credited on this page.",
 ];
 
 export const aiAssists = [
   {
     tool: "Claude (Anthropic)",
-    used: "Ported my original HTML/CSS portfolio into this React app and mapped the class concepts onto it.",
+    used: "Ported my original HTML/CSS portfolio into React, moved the styling to Tailwind, built the tarot reading and guestbook, and added the newer project entries.",
     url: "",
   },
   {
@@ -33,6 +36,7 @@ export const aiAssists = [
 ];
 
 export const techniques = [
+  "Tarot reading with a database-backed guestbook (loading and error states)",
   "Persistent theme (dusk / dawn) saved in localStorage",
   "Music that keeps playing between pages because the player lives outside the routes",
   "Route-level code splitting with lazy + Suspense",

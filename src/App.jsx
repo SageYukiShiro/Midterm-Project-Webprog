@@ -2,16 +2,16 @@ import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react"
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import EnterGate from "./components/EnterGate";
 import Footer from "./components/Footer";
-import Header from "./components/Header";
+import Navbar from "./components/Navbar";
 import MusicPlayer from "./components/MusicPlayer";
 
 // Each page is its own chunk: it downloads the first time you visit it (Suspense shows a fallback meanwhile).
-const Spread = lazy(() => import("./pages/Spread"));
-const Profile = lazy(() => import("./pages/Profile"));
-const Skills = lazy(() => import("./pages/Skills"));
-const Projects = lazy(() => import("./pages/Projects"));
-const Contact = lazy(() => import("./pages/Contact"));
-const Credits = lazy(() => import("./pages/Credits"));
+const Hero = lazy(() => import("./components/Hero"));
+const About = lazy(() => import("./components/About"));
+const Skills = lazy(() => import("./components/Skills"));
+const Projects = lazy(() => import("./components/Projects"));
+const Contact = lazy(() => import("./components/Contact"));
+const Credits = lazy(() => import("./components/Credits"));
 
 export default function App() {
   const audioRef = useRef(null);
@@ -38,17 +38,17 @@ export default function App() {
 
   return (
     <>
-      <div className="site" ref={siteRef}>
+      <div className="flex min-h-[calc(100vh-6rem)] flex-col" ref={siteRef}>
         {/* The site mounts only after the gate opens, so the card shuffle plays where you can see it. */}
         {open && (
           <>
-            <Header />
+            <Navbar />
             {/* key = pathname replays the page-in animation on every route change */}
-            <main key={pathname}>
-              <Suspense fallback={<p className="hint">Shuffling the deck…</p>}>
+            <main key={pathname} className="mx-auto w-full max-w-5xl flex-1 animate-rise px-5 py-12">
+              <Suspense fallback={<p className="text-center text-accent">Shuffling the deck…</p>}>
                 <Routes>
-                  <Route path="/" element={<Spread />} />
-                  <Route path="/profile" element={<Profile />} />
+                  <Route path="/" element={<Hero />} />
+                  <Route path="/about" element={<About />} />
                   <Route path="/skills" element={<Skills />} />
                   <Route path="/projects" element={<Projects />} />
                   <Route path="/contact" element={<Contact />} />

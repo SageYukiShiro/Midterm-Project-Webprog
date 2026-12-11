@@ -1,10 +1,9 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import s from "./ProjectModal.module.css";
 
-// React Portal: renders into #modal-root (see index.html), outside the app's DOM tree,
-// so no parent's overflow or z-index can clip it.
+// React Portal: renders into #modal-root (see index.html), outside the app's DOM tree.
 export default function ProjectModal({ project, onClose }) {
+  const dialogRef = useRef(null);
   const closeRef = useRef(null);
 
   useEffect(() => {
@@ -16,7 +15,14 @@ export default function ProjectModal({ project, onClose }) {
 
     const onKey = (event) => {
       if (event.key === "Escape") onClose();
-      if (event.key === "Tab") event.preventDefault(); // the close button is the only stop
+      if (event.key !== "Tab") return;
+      // keep keyboard focus inside the dialog
+      const stops = [...dialogRef.current.querySelectorAll("a, button")];
+      const edge = event.shiftKey ? stops[0] : stops.at(-1);
+      if (document.activeElement === edge) {
+        event.preventDefault();
+        (event.shiftKey ? stops.at(-1) : stops[0]).focus();
+      }
     };
     document.addEventListener("keydown", onKey);
 
@@ -28,34 +34,38 @@ export default function ProjectModal({ project, onClose }) {
   }, [project, onClose]);
 
   if (!project) return null;
+  const { title, image, alt, details, role, tags, links = [] } = project;
 
   return createPortal(
-    <div className={s.backdrop} onClick={onClose}>
+    <div className="fixed inset-0 z-40 grid animate-rise place-items-center bg-black/75 p-5" onClick={onClose}>
       <div
-        className={s.dialog}
+        ref={dialogRef}
+        className="max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-accent bg-ink-2 p-6 text-paper"
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-modal-title"
         onClick={(event) => event.stopPropagation()}
       >
-        <img className={s.image} src={project.image} alt={project.alt} />
-        <h2 id="project-modal-title">{project.title}</h2>
-        <p>{project.details}</p>
-        {project.role && (
-          <p className={s.role}>
-            <span>My role</span> {project.role}
+        <img className="mb-4 aspect-video w-full rounded-xl object-cover" src={image} alt={alt} />
+        <h2 id="project-modal-title" className="mb-2 text-2xl font-bold">{title}</h2>
+        <p>{details}</p>
+        {role && (
+          <p className="mt-3 text-mist">
+            <span className="mr-2 font-mono text-xs uppercase text-accent-2">My role</span>
+            {role}
           </p>
         )}
-        <div>
-          {project.tags.map((tag) => (
-            <span className="tag" key={tag}>
-              {tag}
-            </span>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {tags.map((tag) => (
+            <span className="tag" key={tag}>{tag}</span>
           ))}
         </div>
-        <button ref={closeRef} type="button" className="btn solid" onClick={onClose}>
-          Close
-        </button>
+        <div className="mt-5 flex flex-wrap gap-3">
+          {links.map(({ label, url }) => (
+            <a className="btn" key={url} href={url} target="_blank" rel="noreferrer">{label}</a>
+          ))}
+          <button ref={closeRef} type="button" className="btn btn-solid" onClick={onClose}>Close</button>
+        </div>
       </div>
     </div>,
     document.getElementById("modal-root"),

@@ -5,34 +5,34 @@ function Credits() {
   return (
     <>
       <p className="eyebrow">Behind the deck</p>
-      <h1 className="page-title">Credits &amp; resources</h1>
+      <h1 className="heading">Credits &amp; resources</h1>
       <p className="lead">Everything this site borrowed, installed, or had help with.</p>
 
-      <section>
-        <h2>Music</h2>
+      <section className="mt-14">
+        <h2 className="heading">Music</h2>
         <div className="card">
-          <h3>{music.title}</h3>
+          <h3 className="card-title">{music.title}</h3>
           <p>{music.by}</p>
-          <p className="muted">{music.note}</p>
+          <p className="text-mist">{music.note}</p>
         </div>
       </section>
 
-      <section>
-        <h2>Images</h2>
-        <ul className="plain-list">
+      <section className="mt-14">
+        <h2 className="heading">Images</h2>
+        <ul className="max-w-[62ch] divide-y divide-dashed divide-mist/30 text-mist [&>li]:py-2.5">
           {imageCredits.map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>
       </section>
 
-      <section>
-        <h2>Libraries &amp; tools</h2>
-        <div className="grid">
+      <section className="mt-14">
+        <h2 className="heading">Libraries &amp; tools</h2>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {libraries.map((lib) => (
             <div className="card" key={lib.name}>
-              <h3>{lib.name}</h3>
-              <p className="muted">{lib.use}</p>
+              <h3 className="card-title">{lib.name}</h3>
+              <p className="text-mist">{lib.use}</p>
               <a href={lib.url} target="_blank" rel="noreferrer">
                 {lib.url.replace("https://", "")}
               </a>
@@ -41,29 +41,29 @@ function Credits() {
         </div>
       </section>
 
-      <section>
-        <h2>AI assistance</h2>
+      <section className="mt-14">
+        <h2 className="heading">AI assistance</h2>
         <p className="lead">AI helped write parts of this code. Here is where, with the chats.</p>
-        <div className="grid">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {aiAssists.map((item) => (
             <div className="card" key={item.tool}>
-              <h3>{item.tool}</h3>
+              <h3 className="card-title">{item.tool}</h3>
               <p>{item.used}</p>
               {item.url ? (
                 <a href={item.url} target="_blank" rel="noreferrer">
                   View the query &amp; response →
                 </a>
               ) : (
-                import.meta.env.DEV && <p className="dev-warning">⚠ Add this chat's link in src/data/credits.js</p>
+                import.meta.env.DEV && <p className="mt-2 font-mono text-xs text-accent-2">⚠ Add this chat's link in src/data/credits.js</p>
               )}
             </div>
           ))}
         </div>
       </section>
 
-      <section>
-        <h2>Beyond the lectures</h2>
-        <ul className="plain-list">
+      <section className="mt-14">
+        <h2 className="heading">Beyond the lectures</h2>
+        <ul className="max-w-[62ch] divide-y divide-dashed divide-mist/30 text-mist [&>li]:py-2.5">
           {techniques.map((line) => (
             <li key={line}>{line}</li>
           ))}

@@ -20,6 +20,7 @@ const initialForm = { name: "", email: "", reason: "hello", role: "classmate", b
 export default function ContactForm() {
   const [form, setForm] = useState(initialForm);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
   const nameRef = useRef(null);
 
   // One handler for every field type: text, select, radio, checkbox, textarea.
@@ -31,6 +32,16 @@ export default function ContactForm() {
   // There's no server behind this site, so Send opens the visitor's email app, pre-filled.
   const handleSubmit = (event) => {
     event.preventDefault();
+    // Controlled-form validation: check every required field before sending.
+    const problem = !form.name.trim()
+      ? "Please add your name."
+      : !/^\S+@\S+\.\S+$/.test(form.email)
+        ? "That email address looks off."
+        : form.message.trim().length < 5
+          ? "Your message needs at least 5 characters."
+          : "";
+    setError(problem);
+    if (problem) return;
     const reason = reasons.find((r) => r.value === form.reason)?.label ?? "Hello";
     const role = roles.find((r) => r.value === form.role)?.label ?? "";
     const subject = `[Portfolio] ${reason}: ${form.name}`;
@@ -43,11 +54,12 @@ export default function ContactForm() {
   const handleReset = () => {
     setForm(initialForm);
     setSent(false);
+    setError("");
     nameRef.current?.focus();
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} noValidate className="mx-auto grid max-w-lg gap-3.5">
       <Field
         ref={nameRef}
         label="Your name"
@@ -71,8 +83,8 @@ export default function ContactForm() {
       />
 
       <div>
-        <label htmlFor="reason">What's this about?</label>
-        <select id="reason" name="reason" value={form.reason} onChange={handleChange}>
+        <label className="field-label" htmlFor="reason">What's this about?</label>
+        <select className="field" id="reason" name="reason" value={form.reason} onChange={handleChange}>
           {reasons.map((r) => (
             <option key={r.value} value={r.value}>
               {r.label}
@@ -82,11 +94,11 @@ export default function ContactForm() {
       </div>
 
       <fieldset>
-        <legend>I'm writing as a</legend>
-        <div className="choices">
+        <legend className="field-label">I'm writing as a</legend>
+        <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
           {roles.map((r) => (
-            <label className="choice" key={r.value}>
-              <input type="radio" name="role" value={r.value} checked={form.role === r.value} onChange={handleChange} />
+            <label className="flex items-center gap-2" key={r.value}>
+              <input type="radio" className="size-4 accent-accent" name="role" value={r.value} checked={form.role === r.value} onChange={handleChange} />
               {r.label}
             </label>
           ))}
@@ -94,8 +106,9 @@ export default function ContactForm() {
       </fieldset>
 
       <div>
-        <label htmlFor="message">Message</label>
+        <label className="field-label" htmlFor="message">Message</label>
         <textarea
+          className="field"
           id="message"
           name="message"
           rows="5"
@@ -106,12 +119,12 @@ export default function ContactForm() {
         />
       </div>
 
-      <label className="choice">
-        <input type="checkbox" name="bookRec" checked={form.bookRec} onChange={handleChange} />I come bearing a book rec
+      <label className="flex items-center gap-2">
+        <input type="checkbox" className="size-4 accent-accent" name="bookRec" checked={form.bookRec} onChange={handleChange} />I come bearing a book rec
       </label>
 
-      <div className="form-actions">
-        <button className="btn solid" type="submit">
+      <div className="flex flex-wrap gap-3">
+        <button className="btn btn-solid" type="submit">
           Send it
         </button>
         <button className="btn" type="button" onClick={handleReset}>
@@ -119,7 +132,8 @@ export default function ContactForm() {
         </button>
       </div>
 
-      <p className="form-note" role="status">
+      <p className="font-mono text-xs text-accent-2" role="status">
+        {error && <span className="mb-1 block font-bold">⚠ {error}</span>}
         {sent
           ? "Opening your email app. If nothing happened, write to me at the address on the card above."
           : "No server behind this: Send opens your email app with everything filled in."}
