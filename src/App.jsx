@@ -10,6 +10,7 @@ const Hero = lazy(() => import("./components/Hero"));
 const About = lazy(() => import("./components/About"));
 const Skills = lazy(() => import("./components/Skills"));
 const Projects = lazy(() => import("./components/Projects"));
+const Reading = lazy(() => import("./components/Reading"));
 const Contact = lazy(() => import("./components/Contact"));
 const Credits = lazy(() => import("./components/Credits"));
 
@@ -51,6 +52,7 @@ export default function App() {
                   <Route path="/about" element={<About />} />
                   <Route path="/skills" element={<Skills />} />
                   <Route path="/projects" element={<Projects />} />
+                  <Route path="/reading" element={<Reading />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/credits" element={<Credits />} />
                   <Route path="*" element={<Navigate to="/" replace />} />
