@@ -1,4 +1,6 @@
 import withPageTitle from "../hoc/withPageTitle";
+import CreditList from "./CreditList";
+import { projects } from "../data/projects";
 import { aiAssists, imageCredits, libraries, music, techniques } from "../data/credits";
 
 function Credits() {
@@ -24,6 +26,19 @@ function Credits() {
             <li key={line}>{line}</li>
           ))}
         </ul>
+      </section>
+
+      <section className="mt-14">
+        <h2 className="heading">Project by project</h2>
+        <p className="lead">Know who made something marked as unidentified? Email me and I&apos;ll credit them, or take it down.</p>
+        <div className="grid gap-5 md:grid-cols-2">
+          {projects.map(({ id, title, credits }) => (
+            <div className="card" key={id}>
+              <h3 className="card-title">{title}</h3>
+              <CreditList items={credits} />
+            </div>
+          ))}
+        </div>
       </section>
 
       <section className="mt-14">

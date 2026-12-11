@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sage | The Spread</title>
+
+    <!-- CSS TYPE 1: EXTERNAL. Every style for this page lives in style.css, section 7. -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="images/313935298_5468502479901380_7200966826260529891_n.jpg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="spread.html">Claude Jared Yriarte's Portfolio<span>.</span></a>
+      <nav>
+        <ul>
+          <li><a class="active" href="spread.html">The Spread</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- EDIT: intro text above the deck -->
+      <header class="deck-intro">
+        <p class="eyebrow">A reading in four cards</p>
+        <h1>Pull a card, <em>any</em> card.</h1>
+        <p class="lead" style="margin-inline: auto">
+          The deck has been shuffled. Pick one to see what it says about me, then follow it to the
+          full page.
+        </p>
+      </header>
+
+    
+      <input class="pick" type="radio" name="reading" id="pick-profile" />
+      <input class="pick" type="radio" name="reading" id="pick-skills" />
+      <input class="pick" type="radio" name="reading" id="pick-projects" />
+      <input class="pick" type="radio" name="reading" id="pick-contact" />
+
+      <!-- THE TABLE: decoy cards (.ghost) make the pile look like a full deck, then drift away.
+           The four .tarot labels are the real cards. -->
+      <div class="table" role="group" aria-label="Four tarot cards, face down">
+        <span class="ghost" aria-hidden="true"></span>
+        <span class="ghost" aria-hidden="true"></span>
+        <span class="ghost" aria-hidden="true"></span>
+        <span class="ghost" aria-hidden="true"></span>
+        <span class="ghost" aria-hidden="true"></span>
+        <span class="ghost" aria-hidden="true"></span>
+
+        <!-- CARD 1: Profile. EDIT: number, name, label, or swap the art in images/ -->
+        <label class="tarot tarot--profile" for="pick-profile">
+          <span class="tarot-inner">
+            <span class="tarot-face tarot-back"></span>
+            <span class="tarot-face tarot-front">
+              <span class="tarot-number">0</span>
+              <img class="tarot-art" src="images/card-fool.svg" alt="" />
+              <span class="tarot-name">The Fool</span>
+              <span class="tarot-sub">Profile</span>
+            </span>
+          </span>
+        </label>
+
+        <!-- CARD 2: Skills -->
+        <label class="tarot tarot--skills" for="pick-skills">
+          <span class="tarot-inner">
+            <span class="tarot-face tarot-back"></span>
+            <span class="tarot-face tarot-front">
+              <span class="tarot-number">I</span>
+              <img class="tarot-art" src="images/card-magician.svg" alt="" />
+              <span class="tarot-name">The Magician</span>
+              <span class="tarot-sub">Skills</span>
+            </span>
+          </span>
+        </label>
+
+        <!-- CARD 3: Projects -->
+        <label class="tarot tarot--projects" for="pick-projects">
+          <span class="tarot-inner">
+            <span class="tarot-face tarot-back"></span>
+            <span class="tarot-face tarot-front">
+              <span class="tarot-number">III</span>
+              <img class="tarot-art" src="images/card-empress.svg" alt="" />
+              <span class="tarot-name">The Empress</span>
+              <span class="tarot-sub">Projects</span>
+            </span>
+          </span>
+        </label>
+
+        <!-- CARD 4: Contact -->
+        <label class="tarot tarot--contact" for="pick-contact">
+          <span class="tarot-inner">
+            <span class="tarot-face tarot-back"></span>
+            <span class="tarot-face tarot-front">
+              <span class="tarot-number">XVII</span>
+              <img class="tarot-art" src="images/card-star.svg" alt="" />
+              <span class="tarot-name">The Star</span>
+              <span class="tarot-sub">Contact</span>
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <!-- THE PANELS: one per card. Only the picked card's panel is visible. -->
+      <div class="panels" aria-live="polite">
+        <p class="hint">&#9734; Choose a card to turn it over &#9734;</p>
+
+        <!-- PANEL 1: Profile. EDIT: the text, tags, and link -->
+        <article class="panel panel--profile">
+          <p class="eyebrow">0 &middot; The Fool</p>
+          <h2>Profile</h2>
+          <p>
+            Howdy, im Claude Jared Yriarte, you can call me CJ, or sage, and i am 4th year student in APC with a knack for technology and creatives.and in order to do this i shitfed to IT to make a better reroute my story..
+          </p>
+          <span class="tag">BSIT</span><span class="tag">Asia Pacific College</span
+          ><span class="tag">Writer + Dev</span>
+          <p><a class="btn solid" href="profile.html">Open my profile &rarr;</a></p>
+        </article>
+
+        <!-- PANEL 2: Skills -->
+        <article class="panel panel--skills">
+          <p class="eyebrow">I &middot; The Magician</p>
+          <h2>Skills</h2>
+          <p>
+            Everything on the table: web development and design, AI, Arduino, game development,
+            security basics, and storytelling.
+          </p>
+          <span class="tag">Web dev</span><span class="tag">Web design</span
+          ><span class="tag">RPA</span><span class="tag">Hardware</span
+          ><span class="tag">Arduino</span><span class="tag">Breadboarding</span
+          ><span class="tag">Game dev</span><span class="tag">Game design</span
+          ><span class="tag">Security</span><span class="tag">Storytelling</span
+          ><span class="tag">Script writing</span><span class="tag">Character design</span
+          ><span class="tag">Writing</span>
+          <p><a class="btn solid" href="skills.html">See all my skills &rarr;</a></p>
+        </article>
+
+        <!-- PANEL 3: Projects -->
+        <article class="panel panel--projects">
+          <p class="eyebrow">III &middot; The Empress</p>
+          <h2>Projects</h2>
+          <p>
+            Things I've made: a real-time pixel canvas, a travel agency site, a pixel space shooter
+            on the cloud, an Arduino smart lock, and a universe called Izumi's Saga.
+          </p>
+          <span class="tag">Ram/Sketch Place</span><span class="tag">SkySurfers</span
+          ><span class="tag">Weltraum Kaiju</span><span class="tag">SALA</span
+          ><span class="tag">Izumi's Saga</span>
+          <p><a class="btn solid" href="projects.html">Browse my projects &rarr;</a></p>
+        </article>
+
+        <!-- PANEL 4: Contact -->
+        <article class="panel panel--contact">
+          <p class="eyebrow">XVII &middot; The Star</p>
+          <h2>Contact</h2>
+          <p>
+            Want to contact me or you just have a good book rec: my inbox is open.
+          </p>
+          <span class="tag">Email</span><span class="tag">Open to internships</span>
+          <p><a class="btn solid" href="contact.html">Get in touch &rarr;</a></p>
+        </article>
+      </div>
+
+      <p class="reshuffle"><a href="spread.html">&#8635; Shuffle again</a></p>
+    </main>
+
+    <footer>
+      2026 Claude Jared Yriarte &middot; most of the images belong to me while the song is from
+      persona 5 &amp; while the song is from persona 5
+    </footer>
+  </body>
+</html>

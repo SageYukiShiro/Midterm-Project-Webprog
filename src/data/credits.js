@@ -4,7 +4,7 @@
 export const music = {
   title: "Aria of the Soul",
   by: "Persona 5 Original Soundtrack (Shoji Meguro, Atlus / SEGA)",
-  note: "Used as background music for a non-commercial school project. All rights belong to the original owners.",
+  note: "Used as background music for a non-commercial school project. I do not own it; all rights belong to the original owners.",
 };
 
 export const libraries = [
@@ -17,7 +17,8 @@ export const libraries = [
 ];
 
 export const imageCredits = [
-  "Profile photo and screenshots of my projects: my own captures.",
+  "Profile photo: mine. Project screenshots: my own captures.",
+  "Tarot card art on this site: made for this portfolio.",
   "Artwork and product images visible inside project screenshots belong to their original owners.",
   "Everything else on the site is original to this project. Anything not mine is credited on this page.",
 ];

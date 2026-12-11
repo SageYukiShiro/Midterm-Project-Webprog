@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sage | Contact</title>
+
+    <!-- CSS TYPE 1: EXTERNAL -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="images/avatar.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="spread.html">Claude Jared Yriarte's Portfolio<span>.</span></a>
+      <nav>
+        <ul>
+          <li><a href="spread.html">The Spread</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a class="active" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="card-badge">
+        <img src="images/card-star.svg" alt="The Star card art" />
+        <div>
+          <p class="eyebrow">XVII &middot; The Star</p>
+          <h1 class="page-title">Contact</h1>
+        </div>
+      </div>
+      <p class="lead">Want to contact me or you just have a good book rec: my inbox is open.</p>
+
+      <!-- THE CONTACT CARD -->
+      <section>
+        <div class="contact-card">
+          
+          <img class="avatar" src="images/313935298_5468502479901380_7200966826260529891_n.jpg" alt="Sage's monogram" />
+          <h2>Sage</h2>
+          <p class="role">BSIT Student · Writer · Dev</p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="label">Email</span
+              ><a href="mailto:cjayriarte@gmail.com">cjayriarte@gmail.com</a>
+            </li>
+            <li><span class="label">School</span><span>Asia Pacific College</span></li>
+            <li><span class="label">Based in</span><span>Parañaque, PH</span></li>
+          </ul>
+
+          <!-- CSS TYPE 3: INLINE - style="" attributes right on the elements -->
+          <p
+            style="
+              margin-top: 20px;
+              font-family: monospace;
+              font-size: 0.8rem;
+              color: var(--accent);
+              letter-spacing: 1px;
+            "
+          >
+            &#9679; will try to respond to all emails &amp;
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Or send a message</h2>
+    
+        <p class="template-note">
+          Template only: this form isn't connected to a database yet, so it can't send anything. For
+          now, use the email on the card above.
+        </p>
+        <form action="YOUR-BACKEND-URL-HERE" method="post">
+          <fieldset disabled>
+            <div>
+              <label for="name">Your name</label>
+              <input type="text" id="name" name="name" placeholder="Who's writing?" required />
+            </div>
+            <div>
+              <label for="email">Your email</label>
+              <input type="email" id="email" name="email" placeholder="you@email.com" required />
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Say something good."
+                required
+              ></textarea>
+            </div>
+            <button class="btn solid" type="submit" disabled>Send it (coming soon)</button>
+          </fieldset>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      2026 Claude Jared Yriarte &middot; most of the images belong to me while the song is from
+      persona 5 &amp; while the song is from persona 5
+    </footer>
+  </body>
+</html>

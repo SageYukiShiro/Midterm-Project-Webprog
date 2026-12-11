@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sage | Portfolio</title>
+
+    <!-- CSS TYPE 1: EXTERNAL. The gate, player and frame styles live in style.css, section 9. -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="images/avatar.svg" type="image/svg+xml" />
+
+    <!-- No JavaScript? Skip the music and go straight to the site. -->
+    <noscript><meta http-equiv="refresh" content="0; url=spread.html" /></noscript>
+  </head>
+  <body class="shell">
+   
+    <iframe class="site-frame" id="site" title="Sage's portfolio"></iframe>
+
+    <!-- MUSIC PLAYER. To change the song, put your mp3 in audio/ and update the src below. -->
+    <aside class="player" aria-label="Background music">
+      <span class="player-title">&#9835; Aria of the Soul <small>Persona 5 OST</small></span>
+    <audio id="bgm" controls loop preload="auto" src="../../audio/aria-of-the-soul.mp3">
+        Your browser doesn't support audio playback.
+      </audio>
+    </aside>
+
+    <!-- ENTER GATE: browsers refuse to play sound until the visitor clicks something, so the
+         first screen is a card to click. One click starts the song and opens the site. -->
+    <div class="gate" id="gate">
+      <p class="eyebrow">A reading in four cards</p>
+      <button
+        class="gate-card"
+        id="enter"
+        type="button"
+        aria-label="Enter the site (this starts the music)"
+      ></button>
+      <h1 class="gate-title">Touch the deck to begin</h1>
+      <p class="gate-hint">&#9835; This site has music. It starts when you enter.</p>
+    </div>
+
+    <script>
+      /* The only JavaScript on the whole site. */
+      (function () {
+        var music = document.getElementById("bgm");
+        var gate = document.getElementById("gate");
+        var enter = document.getElementById("enter");
+        var frame = document.getElementById("site");
+
+        // Open the site. The frame loads only now, so the card shuffle plays where you can see it.
+        function openSite() {
+          if (!frame.getAttribute("src")) {
+            frame.src = "spread.html";
+          }
+          gate.classList.add("is-open");
+        }
+
+        // 1. Try to autoplay right away. Some browsers allow it; if so the gate opens by itself.
+        var attempt = music.play();
+        if (attempt && attempt.then) {
+          attempt.then(openSite).catch(function () {
+            // Blocked by the browser. Wait for the click in step 2.
+          });
+        }
+
+        // 2. A click is the permission slip browsers want: start the song and open the site.
+        enter.addEventListener("click", function () {
+          music.play();
+          openSite();
+        });
+      })();
+    </script>
+  </body>
+</html>

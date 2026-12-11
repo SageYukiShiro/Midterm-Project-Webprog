@@ -1,0 +1,1016 @@
+/* ==========================================================================
+   CSS TYPE 1: EXTERNAL STYLESHEET  ·  style.cs
+
+/* ==========================================================================
+   1. THEME VARIABLES
+   ========================================================================== */
+:root {
+  --ink: #120826; /* page background */
+  --ink-2: #1d1038; /* card and panel background */
+  --paper: #f4ecff; /* main text */
+  --accent: #c58cff; /* main accent */
+  --accent-2: #ff7ac8; /* second accent */
+  --mist: #a99bd0; /* muted text */
+  --radius: 18px;
+
+  /* Tarot card size. Change --card-w and the cards, table and spread all rescale. */
+  --card-w: clamp(120px, 19vw, 190px);
+  --card-ratio: 1.7; /* height = width x ratio */
+}
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(circle at 20% 0%, #3a1c6e 0%, var(--ink) 55%) fixed;
+  color: var(--paper);
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   3. HEADER AND NAV
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 6vw;
+  background: rgba(18, 8, 38, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(197, 140, 255, 0.25);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--accent-2);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  color: var(--paper);
+  text-decoration: none;
+  padding-bottom: 4px;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat;
+  transition:
+    background-size 0.3s,
+    color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  background-size: 100% 2px;
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   4. LAYOUT AND HEADINGS
+   ========================================================================== */
+main {
+  flex: 1;
+  width: min(1050px, 88vw);
+  margin: 0 auto;
+  padding: 56px 0;
+  animation: rise 0.7s ease-out both;
+}
+
+section {
+  margin-top: 64px;
+}
+
+section > h2,
+.page-title {
+  font-size: 1.8rem;
+  margin-bottom: 22px;
+}
+
+section > h2::after,
+.page-title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 3px;
+}
+
+.lead {
+  color: var(--mist);
+  max-width: 62ch;
+  margin-bottom: 8px;
+}
+
+.eyebrow {
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  color: var(--accent-2);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+/* ==========================================================================
+   5. BUTTONS, CARDS, TAGS
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  padding: 11px 22px;
+  margin: 6px 10px 0 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s;
+}
+
+.btn:hover,
+.btn.solid {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.btn.solid:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+/* Info cards (profile facts, projects). Not the tarot cards, those are .tarot below. */
+.card {
+  background: var(--ink-2);
+  border: 1px solid rgba(169, 155, 208, 0.18);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+}
+
+.card h3 {
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.card p.muted {
+  color: var(--mist);
+  font-size: 0.95rem;
+}
+
+.thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(169, 155, 208, 0.25);
+}
+
+.tag {
+  display: inline-block;
+  font-family: "Courier New", monospace;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  margin: 10px 6px 0 0;
+  border-radius: 999px;
+  background: rgba(197, 140, 255, 0.12);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   6. PAGE HEADER (CARD BADGE) AND PROFILE HERO
+   ========================================================================== */
+.card-badge {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.card-badge img {
+  width: 92px;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--accent);
+  transform: rotate(-4deg);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+.card-badge .page-title {
+  margin-bottom: 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.avatar {
+  width: 240px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 6px rgba(197, 140, 255, 0.15),
+    0 0 60px rgba(197, 140, 255, 0.25);
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  margin: 6px 0 10px;
+}
+
+.hero h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.tagline {
+  font-size: 1.15rem;
+  color: var(--mist);
+  margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   7. THE SPREAD  (index.html)
+
+   ========================================================================== */
+.deck-intro {
+  text-align: center;
+}
+
+.deck-intro h1 {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  margin: 6px 0 12px;
+}
+
+.deck-intro h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+/* Radios are invisible but still keyboard-focusable (arrow keys switch cards). */
+.pick {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The table is the stage the cards are dealt onto. */
+.table {
+  position: relative;
+  height: calc(var(--card-w) * var(--card-ratio) + 70px);
+  margin: 40px 0 10px;
+}
+
+/* --- Positions: where each card lands after the shuffle ------------------
+   --x / --y = offset from the center of the table, --r = tilt,
+   --s = how wildly that card swings during the shuffle, --i = deal order.   */
+.tarot--profile {
+  --i: 0;
+  --s: -70;
+  --x: calc(var(--card-w) * -1.65);
+  --y: calc(var(--card-w) * 0.14);
+  --r: -9deg;
+}
+
+.tarot--skills {
+  --i: 1;
+  --s: 56;
+  --x: calc(var(--card-w) * -0.55);
+  --y: 0px;
+  --r: -3deg;
+}
+
+.tarot--projects {
+  --i: 2;
+  --s: -48;
+  --x: calc(var(--card-w) * 0.55);
+  --y: 0px;
+  --r: 3deg;
+}
+
+.tarot--contact {
+  --i: 3;
+  --s: 78;
+  --x: calc(var(--card-w) * 1.65);
+  --y: calc(var(--card-w) * 0.14);
+  --r: 9deg;
+}
+
+/* --- Shared card box ----------------------------------------------------- */
+.tarot,
+.ghost {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  width: var(--card-w);
+  height: calc(var(--card-w) * var(--card-ratio));
+  margin-left: calc(var(--card-w) / -2);
+}
+
+/* The four real, clickable cards. Base transform = final spread position,
+   so the page still looks right if animations are switched off. */
+.tarot {
+  display: block;
+  cursor: pointer;
+  perspective: 1100px;
+  -webkit-tap-highlight-color: transparent;
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+  animation: deal 3.6s ease-in-out calc(0.5s + var(--i) * 0.15s) both;
+}
+
+/* Extra cards that make the pile look like a full deck, then drift away. */
+.ghost {
+  pointer-events: none;
+  border-radius: 14px;
+  border: 2px solid var(--accent);
+  background: #1d1536 url("images/card-back.svg") center / cover no-repeat;
+  animation: ghost-shuffle 3.6s ease-in-out calc(var(--i) * 0.09s) both;
+}
+
+.ghost:nth-of-type(1) {
+  --s: -62;
+  --i: 0;
+}
+
+.ghost:nth-of-type(2) {
+  --s: 48;
+  --i: 1;
+}
+
+.ghost:nth-of-type(3) {
+  --s: -36;
+  --i: 2;
+}
+
+.ghost:nth-of-type(4) {
+  --s: 70;
+  --i: 3;
+}
+
+.ghost:nth-of-type(5) {
+  --s: -80;
+  --i: 4;
+}
+
+.ghost:nth-of-type(6) {
+  --s: 30;
+  --i: 5;
+}
+
+/* --- Card faces and flip ------------------------------------------------- */
+.tarot-inner {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.tarot:hover .tarot-inner {
+  transform: translateY(-12px);
+}
+
+.tarot-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid var(--accent);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Card back image: swap images/card-back.svg for your own design. */
+.tarot-back {
+  background: #1d1536 url("images/card-back.svg") center / cover no-repeat;
+}
+
+.tarot-front {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  text-align: center;
+  color: var(--ink);
+  background: linear-gradient(170deg, #f7efff, #ddc9f7);
+  transform: rotateY(180deg);
+}
+
+.tarot-number {
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  color: #5b3a8a;
+}
+
+.tarot-art {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin: 4px 0;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid rgba(18, 8, 38, 0.4);
+}
+
+.tarot-name {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(0.8rem, 1.5vw, 1.05rem);
+  line-height: 1.2;
+}
+
+.tarot-sub {
+  display: block;
+  font-family: "Courier New", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8a2f7a;
+}
+
+/* Picked card: flip it face-up and lift it. */
+#pick-profile:checked ~ .table .tarot--profile .tarot-inner,
+#pick-skills:checked ~ .table .tarot--skills .tarot-inner,
+#pick-projects:checked ~ .table .tarot--projects .tarot-inner,
+#pick-contact:checked ~ .table .tarot--contact .tarot-inner {
+  transform: translateY(-18px) rotateY(180deg);
+}
+
+/* Keyboard focus ring on the card that belongs to the focused radio. */
+#pick-profile:focus-visible ~ .table .tarot--profile,
+#pick-skills:focus-visible ~ .table .tarot--skills,
+#pick-projects:focus-visible ~ .table .tarot--projects,
+#pick-contact:focus-visible ~ .table .tarot--contact {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+  border-radius: 16px;
+}
+
+/* --- Panels: one per card, only the picked one shows ---------------------- */
+.panels {
+  max-width: 760px;
+  min-height: 200px;
+  margin: 36px auto 0;
+}
+
+.hint {
+  text-align: center;
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  color: var(--mist);
+}
+
+.pick:checked ~ .panels .hint {
+  display: none;
+}
+
+.panel {
+  display: none;
+  padding: 30px 32px;
+  background: var(--ink-2);
+  border: 1px solid var(--accent);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.panel h2 {
+  font-size: 1.7rem;
+  margin: 6px 0 10px;
+}
+
+#pick-profile:checked ~ .panels .panel--profile,
+#pick-skills:checked ~ .panels .panel--skills,
+#pick-projects:checked ~ .panels .panel--projects,
+#pick-contact:checked ~ .panels .panel--contact {
+  display: block;
+  animation: rise 0.6s ease-out both;
+}
+
+.reshuffle {
+  margin-top: 26px;
+  text-align: center;
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   8. CONTACT CARD AND FORM
+   ========================================================================== */
+.contact-card {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 34px 30px;
+  text-align: center;
+  background: linear-gradient(160deg, #2e1a5c, var(--ink-2));
+  border: 1px solid var(--accent);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s;
+}
+
+.contact-card:hover {
+  transform: rotate(-1deg) scale(1.02);
+}
+
+.contact-card .avatar {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 14px;
+  animation: none;
+}
+
+.contact-card h2 {
+  font-size: 1.6rem;
+}
+
+.contact-card .role {
+  color: var(--accent-2);
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.contact-list {
+  list-style: none;
+  margin-top: 22px;
+  text-align: left;
+}
+
+.contact-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px dashed rgba(169, 155, 208, 0.3);
+}
+
+.contact-list .label {
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  color: var(--mist);
+  text-transform: uppercase;
+}
+
+form {
+  display: grid;
+  gap: 14px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+label {
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  color: var(--mist);
+  text-transform: uppercase;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  background: var(--ink-2);
+  color: var(--paper);
+  border: 1px solid rgba(169, 155, 208, 0.3);
+  border-radius: 12px;
+  font: inherit;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(197, 140, 255, 0.2);
+}
+
+button.btn {
+  cursor: pointer;
+  background: transparent;
+  justify-self: start;
+}
+
+/* Template form: the disabled fieldset dims the fields and ignores clicks. */
+fieldset {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  border: 0;
+}
+
+fieldset:disabled input,
+fieldset:disabled textarea {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+button.btn:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.template-note {
+  max-width: 520px;
+  margin: 0 auto 18px;
+  padding: 12px 16px;
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--accent-2);
+  border: 1px dashed var(--accent-2);
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+   9. MUSIC PLAYER, ENTER GATE AND PAGE SHELL
+   ========================================================================== */
+body {
+  padding-bottom: 84px; /* keeps each page's footer clear of the player, which floats over the frame */
+}
+
+.player {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgba(18, 8, 38, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.player-title {
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+.player-title small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--mist);
+}
+
+.player audio {
+  width: 240px;
+  height: 36px;
+  color-scheme: dark;
+}
+
+@media (max-width: 640px) {
+  .player {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    border-radius: 18px;
+  }
+
+  .player audio {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+/* --- Page shell (index.html) -----------------------------------------------
+   index.html never reloads. It holds the music player and an iframe, and every
+   other page loads inside that iframe, so the song keeps playing between pages. */
+body.shell {
+  display: block;
+  height: 100vh;
+  height: 100dvh;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+.site-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--ink);
+}
+
+/* --- Enter gate: browsers only allow sound after a click, so the first screen is a card to click. */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 30%, #3a1c6e 0%, var(--ink) 60%);
+  transition:
+    opacity 0.7s,
+    visibility 0s 0.7s;
+}
+
+.gate.is-open {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gate-card {
+  width: clamp(130px, 22vw, 190px);
+  aspect-ratio: 10 / 17;
+  padding: 0;
+  cursor: pointer;
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  background: #1d1536 url("images/card-back.svg") center / cover no-repeat;
+  box-shadow:
+    0 0 60px rgba(197, 140, 255, 0.35),
+    0 14px 30px rgba(0, 0, 0, 0.5);
+  animation: float 4s ease-in-out infinite;
+  transition: box-shadow 0.3s;
+}
+
+.gate-card:hover,
+.gate-card:focus-visible {
+  box-shadow:
+    0 0 100px rgba(197, 140, 255, 0.65),
+    0 14px 30px rgba(0, 0, 0, 0.5);
+}
+
+.gate-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+}
+
+.gate-title {
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+}
+
+.gate-hint {
+  font-family: "Courier New", monospace;
+  font-size: 0.85rem;
+  color: var(--mist);
+}
+
+/* ==========================================================================
+   10. FOOTER
+   ========================================================================== */
+footer {
+  padding: 26px 6vw;
+  text-align: center;
+  color: var(--mist);
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  border-top: 1px solid rgba(169, 155, 208, 0.15);
+}
+
+/* ==========================================================================
+   11. SHARED ANIMATIONS
+   ========================================================================== */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Real cards: riffle left and right around the stack, square up, then spread out.
+   Cards ignore clicks until the last frame so nobody flips a card mid-shuffle. */
+@keyframes deal {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    pointer-events: none;
+  }
+  12% {
+    transform: translate(calc(var(--s) * 1px), -14px) rotate(calc(var(--s) * 0.1deg));
+  }
+  26% {
+    transform: translate(calc(var(--s) * -1px), 8px) rotate(calc(var(--s) * -0.08deg));
+  }
+  40% {
+    transform: translate(calc(var(--s) * 0.7px), -6px) rotate(calc(var(--s) * 0.06deg));
+  }
+  54% {
+    transform: translate(calc(var(--s) * -0.5px), 4px) rotate(calc(var(--s) * -0.04deg));
+  }
+  64% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  99% {
+    pointer-events: none;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) rotate(var(--r));
+    pointer-events: auto;
+  }
+}
+
+/* Decoy cards: same riffle, then sink away so only the four real cards remain. */
+@keyframes ghost-shuffle {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  12% {
+    transform: translate(calc(var(--s) * 1px), -14px) rotate(calc(var(--s) * 0.1deg));
+  }
+  26% {
+    transform: translate(calc(var(--s) * -1px), 8px) rotate(calc(var(--s) * -0.08deg));
+  }
+  40% {
+    transform: translate(calc(var(--s) * 0.7px), -6px) rotate(calc(var(--s) * 0.06deg));
+  }
+  54% {
+    transform: translate(calc(var(--s) * -0.5px), 4px) rotate(calc(var(--s) * -0.04deg));
+    opacity: 1;
+  }
+  64% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 60px) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   12. MOBILE AND REDUCED MOTION
+   ========================================================================== */
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .avatar {
+    margin: 0 auto;
+    width: 180px;
+    height: 180px;
+  }
+
+  nav ul {
+    gap: 14px;
+  }
+}
+
+/* Phones: the four cards sit in a 2 x 2 grid instead of a fan. */
+@media (max-width: 640px) {
+  :root {
+    --card-w: 36vw;
+  }
+
+  .table {
+    height: calc(var(--card-w) * 3.7 + 60px);
+  }
+
+  .tarot--profile {
+    --x: calc(var(--card-w) * -0.58);
+    --y: 0px;
+    --r: -3deg;
+  }
+
+  .tarot--skills {
+    --x: calc(var(--card-w) * 0.58);
+    --y: 0px;
+    --r: 3deg;
+  }
+
+  .tarot--projects {
+    --x: calc(var(--card-w) * -0.58);
+    --y: calc(var(--card-w) * 1.85);
+    --r: -2deg;
+  }
+
+  .tarot--contact {
+    --x: calc(var(--card-w) * 0.58);
+    --y: calc(var(--card-w) * 1.85);
+    --r: 2deg;
+  }
+
+  .panel {
+    padding: 24px 20px;
+  }
+}
+
+/* People who ask their device for less motion get the spread with no shuffle. */
+@media (prefers-reduced-motion: reduce) {
+  .tarot,
+  .avatar,
+  .gate-card,
+  main,
+  .panel {
+    animation: none !important;
+  }
+
+  .ghost {
+    display: none;
+  }
+
+  .tarot-inner {
+    transition: none;
+  }
+}

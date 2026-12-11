@@ -18,9 +18,15 @@ export const categories = [
   { id: "writing", label: "Writing" },
 ];
 
+const live = (path) => `${import.meta.env.BASE_URL}live/${path}`;
+
 export const projects = [
   {
     id: "amorte",
+    credits: [
+      { what: "Concept and story", by: "Claude Jared Yriarte (Sage)" },
+      { what: "Title card font", by: "Dancing Script, SIL Open Font License", url: "https://fonts.google.com/specimen/Dancing+Script" },
+    ],
     category: "game",
     featured: true,
     status: "In development",
@@ -35,6 +41,16 @@ export const projects = [
   },
   {
     id: "tech-haven",
+    links: [
+      { label: "Open live demo", url: live("tech-haven/index.html"), demo: true },
+      { label: "View code", url: "https://github.com/SageYukiShiro/tech-haven-react" },
+    ],
+    credits: [
+      { what: "Wireframe and build", by: "Sage (USERDES design)" },
+      { what: "Product photos and banners", by: "Their respective brands and publishers" },
+      { what: "Icons", by: "Lucide (ISC License)", url: "https://lucide.dev" },
+      { what: "Fonts", by: "Inter and Silkscreen (SIL Open Font License)", url: "https://fontsource.org" },
+    ],
     category: "web",
     title: "Tech Haven",
     blurb: "My USERDES wireframe rebuilt as a React storefront with search, filters and a cart.",
@@ -43,10 +59,25 @@ export const projects = [
     image: techHaven,
     alt: "Screenshot of the Tech Haven storefront",
     tags: ["USERDES", "React", "Tailwind CSS"],
-    links: [{ label: "View code", url: "https://github.com/SageYukiShiro/tech-haven-react" }],
   },
   {
     id: "royal-reload",
+    links: [
+      { label: "Read the content warning", url: live("royal-reload/content-warning.html"), demo: true },
+      { label: "Open the blog", url: live("royal-reload/index.html"), demo: true },
+    ],
+    credits: [
+      { what: "Fan fiction, original character Weiss and page build", by: "Sage" },
+      { what: "Persona series and characters", by: "ATLUS / SEGA" },
+      { what: "Carmilla", by: "Sheridan Le Fanu, 1872 (public domain)" },
+      { what: "Official-style sheets (Mishima, Shiho)", by: "Appear to be Persona 5 character sheets, ATLUS / SEGA" },
+      { what: "Rei art", by: "Original artist not yet identified; collected as reference" },
+      { what: "Persona art (Aphrodite, Eris, Carmilla, Circe, Telemachus)", by: "Original artist not yet identified; collected as reference" },
+      { what: "Weiss, Val and Aqua outfit art", by: "Original artist not yet identified; collected as reference" },
+      { what: "Weapon and mask reference images", by: "Original artist not yet identified; collected as reference" },
+      { what: "Fonts", by: "Pixelify Sans and VT323 (SIL Open Font License)", url: "https://fonts.google.com" },
+      { what: "Typing tick sound", by: "Source not recorded" },
+    ],
     category: "writing",
     title: "Persona 5 Royal Reload",
     blurb: "A fan fiction turned into a Discord-style blog for a CSS Grid activity.",
@@ -58,6 +89,19 @@ export const projects = [
   },
   {
     id: "long-weekend",
+    links: [{ label: "Open the book", url: live("long-weekend/index.html"), demo: true }],
+    credits: [
+      { what: "Writing and page", by: "Sage" },
+      { what: "Cover image", by: "Found on Pinterest; original artist not yet identified", url: "https://i.pinimg.com/1200x/88/72/7b/88727b266e3c0abff2308016a03d3ac8.jpg" },
+      { what: "GIF: Goose Goose Duck night", by: "via Tenor", url: "https://tenor.com/embed/26569338" },
+      { what: "GIF: me at 5 AM", by: "via GIPHY", url: "https://giphy.com/embed/Jmr0RsaeH3b6dllBl8" },
+      { what: "GIF: Clorinde", by: "via GIPHY", url: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZTJueWFlbGM0azJzaGxhdGUzdG1vYXR2anF5YXJodnhlZXEzZWMxayZlcD12MV9naWZzX3NlYXJjaCZjdD1n/nTOSPzQ6vuPyPVJ8rV/giphy.gif" },
+      { what: "GIF: me making guesses", by: "via Tenor", url: "https://tenor.com/embed/16073132920372209955" },
+      { what: "GIF: Monday mood", by: "via Tenor", url: "https://tenor.com/embed/22746564" },
+      { what: "Background song inside the book", by: "Title and artist still to be added" },
+      { what: "Games mentioned", by: "Genshin Impact (HoYoverse), Overwatch (Blizzard), Goose Goose Duck (Gaggle Studios)" },
+      { what: "Fonts", by: "Caveat and Dancing Script (SIL Open Font License)", url: "https://fonts.google.com" },
+    ],
     category: "web",
     title: "My Long Weekend: A Book",
     blurb: "A reflection assignment turned into a book you can flip through.",
@@ -69,6 +113,11 @@ export const projects = [
   },
   {
     id: "portfolio-v1",
+    links: [{ label: "Open version 1", url: live("portfolio-v1/index.html"), demo: true }],
+    credits: [
+      { what: "Design and code", by: "Sage" },
+      { what: "Music", by: "Aria of the Soul, Persona 5 OST (Shoji Meguro, ATLUS / SEGA)" },
+    ],
     category: "web",
     title: "Tarot Portfolio v1",
     blurb: "The hand-coded HTML and CSS original of this site.",
@@ -79,6 +128,9 @@ export const projects = [
   },
   {
     id: "ram-sketch",
+    credits: [
+      { what: "Screenshot", by: "My own capture of the project" },
+    ],
     category: "web",
     title: "Ram/Sketch Place",
     blurb: "A game like r/place where you place a pixel to make and draw things.",
@@ -90,6 +142,11 @@ export const projects = [
   },
   {
     id: "skysurfers",
+    credits: [
+      { what: "Screenshot", by: "My own capture of the project" },
+      { what: "Project", by: "PBL team project; my part was AI integration and QA" },
+      { what: "Photos shown in the screenshot", by: "Their original owners" },
+    ],
     category: "web",
     title: "SkySurfers Travel & Tours",
     blurb: "A travel agency website, still in development. My main role: AI integration and QA.",
@@ -102,6 +159,10 @@ export const projects = [
   },
   {
     id: "weltraum-kaiju",
+    credits: [
+      { what: "Game and server setup", by: "Sage" },
+      { what: "Mockup image", by: "My own project material" },
+    ],
     category: "game",
     title: "Weltraum Kaiju",
     blurb: "A pixel game where a spaceship survives a horde of monsters. Finals for cloud computing.",
@@ -114,6 +175,10 @@ export const projects = [
   },
   {
     id: "sala",
+    credits: [
+      { what: "Screenshot", by: "My own capture of the project" },
+      { what: "Project", by: "PEMBEDS group project" },
+    ],
     category: "hardware",
     title: "Smart Assistive Locking AI (SALA)",
     blurb: "An Arduino smart lock you control from a website, with AI that spots who's at the door.",
@@ -125,6 +190,10 @@ export const projects = [
   },
   {
     id: "dreamer",
+    credits: [
+      { what: "Story and worldbuilding", by: "Sage" },
+      { what: "Map image", by: "Source or tool not yet recorded" },
+    ],
     category: "writing",
     title: "Dreamer in Another World",
     blurb:

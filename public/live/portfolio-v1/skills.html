@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sage | Skills</title>
+
+    <!-- CSS TYPE 1: EXTERNAL -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="images/avatar.svg" type="image/svg+xml" />
+
+    <!-- CSS TYPE 2: INTERNAL - a <style> block inside this page's <head>.
+       Only skills.html needs the animated skill bars, so they live here. -->
+    <style>
+      .skill-group {
+        margin-top: 44px;
+      }
+      .skill-group h2 {
+        color: var(--accent);
+      }
+
+      .skill {
+        margin: 18px 0;
+      }
+      .skill-top {
+        display: flex;
+        justify-content: space-between;
+        font-family: "Courier New", monospace;
+        font-size: 0.9rem;
+        margin-bottom: 6px;
+      }
+      .skill-top .pct {
+        color: var(--mist);
+      }
+
+      .bar {
+        height: 10px;
+        background: rgba(169, 155, 208, 0.18);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .fill {
+        height: 100%;
+        width: 0;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent-2), var(--accent));
+        animation: grow 1.3s ease-out forwards;
+      }
+      .l60 {
+        --w: 60%;
+      }
+      .l65 {
+        --w: 65%;
+      }
+      .l70 {
+        --w: 70%;
+      }
+      .l75 {
+        --w: 75%;
+      }
+      .l80 {
+        --w: 80%;
+      }
+      .l85 {
+        --w: 85%;
+      }
+      .l90 {
+        --w: 90%;
+      }
+      .l95 {
+        --w: 95%;
+      }
+
+      @keyframes grow {
+        to {
+          width: var(--w);
+        }
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 0 48px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="spread.html">Claude Jared Yriarte's Portfolio<span>.</span></a>
+      <nav>
+        <ul>
+          <li><a href="spread.html">The Spread</a></li>
+          <li><a href="profile.html">Profile</a></li>
+          <li><a class="active" href="skills.html">Skills</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="card-badge">
+        <img src="images/card-magician.svg" alt="The Magician card art" />
+        <div>
+          <p class="eyebrow">I &middot; The Magician</p>
+          <h1 class="page-title">Skills</h1>
+        </div>
+      </div>
+      <p class="lead">
+        What I can do, grouped by the hat I'm wearing at the time. Bars show how comfortable I am,
+        not how perfect I am.
+      </p>
+
+      <div class="two-col">
+        <section class="skill-group">
+          <h2>Web Development</h2>
+          <div class="skill">
+            <div class="skill-top"><span>HTML &amp; CSS</span><span class="pct">Strong</span></div>
+            <div class="bar"><div class="fill l90"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><span>Web design</span><span class="pct">Solid</span></div>
+            <div class="bar"><div class="fill l80"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><span>JavaScript</span><span class="pct">Solid</span></div>
+            <div class="bar"><div class="fill l80"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top">
+              <span>Real-time web apps</span><span class="pct">Growing</span>
+            </div>
+            <div class="bar"><div class="fill l70"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top">
+              <span>AI feature integration (chatbots)</span><span class="pct">Growing</span>
+            </div>
+            <div class="bar"><div class="fill l65"></div></div>
+          </div>
+        </section>
+
+        <section class="skill-group">
+          <h2>Automation &amp; Data</h2>
+          <div class="skill">
+            <div class="skill-top">
+              <span>Power Automate Desktop (RPA)</span><span class="pct">Strong</span>
+            </div>
+            <div class="bar"><div class="fill l85"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top">
+              <span>Excel &amp; spreadsheet automation</span><span class="pct">Solid</span>
+            </div>
+            <div class="bar"><div class="fill l80"></div></div>
+          </div>
+        </section>
+
+        <section class="skill-group">
+          <h2>IT &amp; Hardware</h2>
+          <div class="skill">
+            <div class="skill-top">
+              <span>PC building &amp; repair</span><span class="pct">Strong</span>
+            </div>
+            <div class="bar"><div class="fill l85"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top">
+              <span>Troubleshooting &amp; incident prioritization</span
+              ><span class="pct">Solid</span>
+            </div>
+            <div class="bar"><div class="fill l75"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top">
+              <span>Computer systems servicing (NC II)</span><span class="pct">Certified</span>
+            </div>
+            <div class="bar"><div class="fill l90"></div></div>
+          </div>
+        </section>
+
+        <section class="skill-group">
+          <h2>Embedded &amp; Electronics</h2>
+          <div class="skill">
+            <div class="skill-top"><span>Arduino</span><span class="pct">Solid</span></div>
+            <div class="bar"><div class="fill l75"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><span>Breadboarding</span><span class="pct">Solid</span></div>
+            <div class="bar"><div class="fill l75"></div></div>
+          </div>
+        </section>
+
+        <section class="skill-group">
+          <h2>Game Development</h2>
+          <div class="skill">
+            <div class="skill-top"><span>Game development</span><span class="pct">Solid</span></div>
+            <div class="bar"><div class="fill l75"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><span>Game design</span><span class="pct">Growing</span></div>
+            <div class="bar"><div class="fill l70"></div></div>
+          </div>
+        </section>
+
+        <section class="skill-group">
+          <h2>Security</h2>
+          <div class="skill">
+            <div class="skill-top">
+              <span>Information security fundamentals</span><span class="pct">Growing</span>
+            </div>
+            <div class="bar"><div class="fill l65"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top">
+              <span>Access control concepts</span><span class="pct">Growing</span>
+            </div>
+            <div class="bar"><div class="fill l65"></div></div>
+          </div>
+        </section>
+
+        <section class="skill-group">
+          <h2>Creative</h2>
+          <div class="skill">
+            <div class="skill-top">
+              <span>Creative writing &amp; worldbuilding</span><span class="pct">Strong</span>
+            </div>
+            <div class="bar"><div class="fill l95"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top">
+              <span>Film storytelling</span><span class="pct">Leveling up</span>
+            </div>
+            <div class="bar"><div class="fill l60"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><span>Storytelling</span><span class="pct">Strong</span></div>
+            <div class="bar"><div class="fill l90"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><span>Script writing</span><span class="pct">Strong</span></div>
+            <div class="bar"><div class="fill l85"></div></div>
+          </div>
+          <div class="skill">
+            <div class="skill-top"><span>Character design</span><span class="pct">Solid</span></div>
+            <div class="bar"><div class="fill l75"></div></div>
+          </div>
+        </section>
+
+        <section class="skill-group">
+          <h2>Soft Skills</h2>
+          <span class="tag">Thinks out loud</span>
+          <span class="tag">Systems thinking</span>
+          <span class="tag">Self-starter</span>
+          <span class="tag">Scholarship-level grind</span>
+          <span class="tag">Takes critique well</span>
+          <span class="tag">Business-minded</span>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      &copy; 2026 Sage &middot; hand-coded in HTML &amp; CSS (external, internal, and inline)
+    </footer>
+  </body>
+</html>

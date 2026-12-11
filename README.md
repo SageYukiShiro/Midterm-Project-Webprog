@@ -14,6 +14,10 @@ A tarot-themed single page application built with React, Vite and Tailwind CSS.
 | `src/context/` | dark / light theme (saved in localStorage) |
 | `src/styles/` | Tailwind entry file, plus one Sass file for the card shuffle animation |
 
+| `public/live/` | playable copies of older projects |
+
+Credits live next to each project in `src/data/projects.js`.
+
 ## Interactive features
 Project filter and search (`useMemo`), project modal, mobile menu, controlled contact form with validation,
 tarot reading, and a guestbook that fetches and saves with `async/await` and loading / error states.

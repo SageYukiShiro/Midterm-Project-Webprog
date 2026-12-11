@@ -22,12 +22,14 @@ export default function TarotQuiz({ onResult }) {
   };
 
   if (done) {
-    const { number, name, line } = arcana[card];
+    const { number, sign, name, line } = arcana[card];
     return (
       <div className="mx-auto max-w-xs animate-rise text-center" aria-live="polite">
         <div className="flex aspect-[10/17] flex-col items-center justify-between rounded-2xl border-2 border-accent bg-linear-to-br from-[#f7efff] to-[#ddc9f7] p-5 text-[#120826] shadow-xl">
           <span className="font-mono tracking-[4px]">{number}</span>
-          <span className="text-6xl" aria-hidden="true">✦</span>
+          <span className="grid size-32 place-items-center rounded-full border-2 border-dashed border-[#5b3a8a] text-7xl text-[#5b3a8a]" aria-hidden="true">
+            {sign}
+          </span>
           <span className="text-2xl font-bold">{name}</span>
         </div>
         <p className="mt-4">{line}</p>

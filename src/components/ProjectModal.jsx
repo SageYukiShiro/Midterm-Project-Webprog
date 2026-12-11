@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import CreditList from "./CreditList";
 
 // React Portal: renders into #modal-root (see index.html), outside the app's DOM tree.
 export default function ProjectModal({ project, onClose }) {
@@ -17,7 +18,7 @@ export default function ProjectModal({ project, onClose }) {
       if (event.key === "Escape") onClose();
       if (event.key !== "Tab") return;
       // keep keyboard focus inside the dialog
-      const stops = [...dialogRef.current.querySelectorAll("a, button")];
+      const stops = [...dialogRef.current.querySelectorAll("a, button, summary")];
       const edge = event.shiftKey ? stops[0] : stops.at(-1);
       if (document.activeElement === edge) {
         event.preventDefault();
@@ -34,7 +35,7 @@ export default function ProjectModal({ project, onClose }) {
   }, [project, onClose]);
 
   if (!project) return null;
-  const { title, image, alt, details, role, tags, links = [] } = project;
+  const { title, image, alt, details, role, tags, links = [], credits = [] } = project;
 
   return createPortal(
     <div className="fixed inset-0 z-40 grid animate-rise place-items-center bg-black/75 p-5" onClick={onClose}>
@@ -60,9 +61,25 @@ export default function ProjectModal({ project, onClose }) {
             <span className="tag" key={tag}>{tag}</span>
           ))}
         </div>
+        {credits.length > 0 && (
+          <details className="mt-4">
+            <summary className="cursor-pointer font-mono text-sm text-accent">Credits for this project</summary>
+            <CreditList items={credits} />
+          </details>
+        )}
         <div className="mt-5 flex flex-wrap gap-3">
-          {links.map(({ label, url }) => (
-            <a className="btn" key={url} href={url} target="_blank" rel="noreferrer">{label}</a>
+          {links.map(({ label, url, demo }) => (
+            <a
+              className="btn"
+              key={url}
+              href={url}
+              target="_blank"
+              rel="noreferrer"
+              // demos can have their own sound, so the portfolio song steps back
+              onClick={demo ? () => document.querySelector("audio")?.pause() : undefined}
+            >
+              {label}
+            </a>
           ))}
           <button ref={closeRef} type="button" className="btn btn-solid" onClick={onClose}>Close</button>
         </div>

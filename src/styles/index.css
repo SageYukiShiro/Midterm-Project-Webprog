@@ -74,7 +74,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; color-scheme: var(--color-scheme); }
+  html { scroll-behavior: smooth; color-scheme: var(--color-scheme); background-color: var(--ink); }
   body {
     @apply min-h-screen bg-ink pb-28 font-serif leading-relaxed text-paper sm:pb-24;
     background: radial-gradient(circle at 20% 0%, var(--glow) 0%, var(--ink) 55%) fixed;
