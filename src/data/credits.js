@@ -26,13 +26,20 @@ export const imageCredits = [
 export const aiAssists = [
   {
     tool: "Claude (Anthropic)",
-    used: "Ported my original HTML/CSS portfolio into React, moved the styling to Tailwind, built the tarot reading and guestbook, and added the newer project entries.",
-    url: "",
+    used: "Wrote or helped write most of the React code in this version, with my direction and my own project content. I read, tested and edited it.",
+    parts: [
+      "Moving the old CSS to Tailwind and splitting the pages into components",
+      "Tarot reading: TarotQuiz.jsx, reading.js, the 22-card data and the quiz questions",
+      "Guestbook.jsx, guestbook.js and firestore.rules (the database side)",
+      "Project modal with credits, the Credits page, and the GitHub Pages deploy workflow",
+    ],
+    url: "", // paste the share link of the Claude chat here
   },
   {
     tool: "Google Gemini",
     used: "First React concept checklist and starter template that this project was planned from.",
-    url: "",
+    parts: [],
+    url: "", // paste the share link of the Gemini chat here
   },
 ];
 

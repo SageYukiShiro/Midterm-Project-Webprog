@@ -58,12 +58,19 @@ function Credits() {
 
       <section className="mt-14">
         <h2 className="heading">AI assistance</h2>
-        <p className="lead">AI helped write parts of this code. Here is where, with the chats.</p>
+        <p className="lead">AI helped write parts of this code. Here is what it did, and the original chat where a link is given.</p>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {aiAssists.map((item) => (
             <div className="card" key={item.tool}>
               <h3 className="card-title">{item.tool}</h3>
               <p>{item.used}</p>
+              {item.parts.length > 0 && (
+                <ul className="my-3 list-disc pl-5 text-sm text-mist">
+                  {item.parts.map((part) => (
+                    <li key={part}>{part}</li>
+                  ))}
+                </ul>
+              )}
               {item.url ? (
                 <a href={item.url} target="_blank" rel="noreferrer">
                   View the query &amp; response →
