@@ -24,7 +24,8 @@ export const projects = [
   {
     id: "amorte",
     credits: [
-      { what: "Concept and story", by: "Claude Jared Yriarte (Sage)" },
+      { what: "Project management, development, writing, voice direction and game design", by: "Claude Jared Yriarte" },
+      { what: "Everything else on the project", by: "Claude Jared Yriarte, almost every other role too" },
       { what: "Title card font", by: "Dancing Script, SIL Open Font License", url: "https://fonts.google.com/specimen/Dancing+Script" },
     ],
     category: "game",
@@ -34,7 +35,7 @@ export const projects = [
     blurb: "A dating sim where a filmmaker is mistaken for a killer, and has to keep acting.",
     details:
       "A filmmaker determined to make the most realistic serial killer film ever asks the internet how to commit murder and never get caught. A stranger warns them to watch what they post, then invites them into a private group chat. The group turns out to be real killers who mistake the filmmaker for one of their own, so the filmmaker stays and fakes it to finish the film, knowing one slip means death. Five branching endings are planned. This is my gamedev track project; the story arc is in progress.",
-    role: "Concept and story",
+    role: "Project manager, developer, writer, voice director and game designer, plus almost everything else",
     image: amorte,
     alt: "Title card reading Amorte Continuity",
     tags: ["Dating sim", "Branching story", "Thriller"],
@@ -46,7 +47,7 @@ export const projects = [
       { label: "View code", url: "https://github.com/SageYukiShiro/tech-haven-react" },
     ],
     credits: [
-      { what: "Wireframe and build", by: "Sage (USERDES design)" },
+      { what: "Wireframe and build", by: "Claude Jared Yriarte (USERDES design)" },
       { what: "Product photos and banners", by: "Their respective brands and publishers" },
       { what: "Icons", by: "Lucide (ISC License)", url: "https://lucide.dev" },
       { what: "Fonts", by: "Inter and Silkscreen (SIL Open Font License)", url: "https://fontsource.org" },
@@ -67,7 +68,7 @@ export const projects = [
       { label: "Open the blog", url: live("royal-reload/index.html"), demo: true },
     ],
     credits: [
-      { what: "Fan fiction, original character Weiss and page build", by: "Sage" },
+      { what: "Fan fiction, original character Weiss and page build", by: "Claude Jared Yriarte" },
       { what: "Persona series and characters", by: "ATLUS / SEGA" },
       { what: "Carmilla", by: "Sheridan Le Fanu, 1872 (public domain)" },
       { what: "Official-style sheets (Mishima, Shiho)", by: "Appear to be Persona 5 character sheets, ATLUS / SEGA" },
@@ -91,7 +92,7 @@ export const projects = [
     id: "long-weekend",
     links: [{ label: "Open the book", url: live("long-weekend/index.html"), demo: true }],
     credits: [
-      { what: "Writing and page", by: "Sage" },
+      { what: "Writing and page", by: "Claude Jared Yriarte" },
       { what: "Cover image", by: "Found on Pinterest; original artist not yet identified", url: "https://i.pinimg.com/1200x/88/72/7b/88727b266e3c0abff2308016a03d3ac8.jpg" },
       { what: "GIF: Goose Goose Duck night", by: "via Tenor", url: "https://tenor.com/embed/26569338" },
       { what: "GIF: me at 5 AM", by: "via GIPHY", url: "https://giphy.com/embed/Jmr0RsaeH3b6dllBl8" },
@@ -115,7 +116,7 @@ export const projects = [
     id: "portfolio-v1",
     links: [{ label: "Open version 1", url: live("portfolio-v1/index.html"), demo: true }],
     credits: [
-      { what: "Design and code", by: "Sage" },
+      { what: "Design and code", by: "Claude Jared Yriarte" },
       { what: "Music", by: "Aria of the Soul, Persona 5 OST (Shoji Meguro, ATLUS / SEGA)" },
     ],
     category: "web",
@@ -160,7 +161,7 @@ export const projects = [
   {
     id: "weltraum-kaiju",
     credits: [
-      { what: "Game and server setup", by: "Sage" },
+      { what: "Game and server setup", by: "Claude Jared Yriarte" },
       { what: "Mockup image", by: "My own project material" },
     ],
     category: "game",
@@ -191,7 +192,7 @@ export const projects = [
   {
     id: "dreamer",
     credits: [
-      { what: "Story and worldbuilding", by: "Sage" },
+      { what: "Story and worldbuilding", by: "Claude Jared Yriarte" },
       { what: "Map image", by: "Source or tool not yet recorded" },
     ],
     category: "writing",

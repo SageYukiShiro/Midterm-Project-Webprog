@@ -1,4 +1,4 @@
-# Sage's developer portfolio
+# Claude Jared Yriarte's developer portfolio
 
 A tarot-themed single page application built with React, Vite and Tailwind CSS.
 

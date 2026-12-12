@@ -22,7 +22,7 @@ function Hero() {
       <div className="text-center">
         <p className="eyebrow">{profile.role}</p>
         <h1 className="my-2 text-4xl font-bold sm:text-5xl">
-          I&apos;m {profile.nickname}. Pull a card, <em className="text-accent not-italic">any</em> card.
+          I&apos;m {profile.legalName}. Pull a card, <em className="text-accent not-italic">any</em> card.
         </h1>
         <p className="lead mx-auto">{profile.tagline}</p>
         <div className="mt-4 flex flex-wrap justify-center gap-3">

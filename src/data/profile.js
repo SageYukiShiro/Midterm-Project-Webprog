@@ -2,7 +2,6 @@
 export const profile = {
   siteTitle: "Claude Jared Yriarte's Portfolio",
   legalName: "Claude Jared Yriarte",
-  nickname: "Sage",
   github: "https://github.com/SageYukiShiro",
   email: "cjayriarte@gmail.com",
   school: "Asia Pacific College",

@@ -1,3 +1,4 @@
+import { profile } from "../data/profile";
 import { useEffect } from "react";
 
 // Higher-order component: wraps a page so it sets the tab title and starts at the top.
@@ -5,7 +6,7 @@ import { useEffect } from "react";
 export default function withPageTitle(WrappedPage, title) {
   function WithPageTitle(props) {
     useEffect(() => {
-      document.title = `Sage | ${title}`;
+      document.title = `${profile.legalName} | ${title}`;
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }, []);
 

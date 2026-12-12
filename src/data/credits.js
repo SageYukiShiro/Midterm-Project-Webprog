@@ -35,12 +35,6 @@ export const aiAssists = [
     ],
     url: "", // paste the share link of the Claude chat here
   },
-  {
-    tool: "Google Gemini",
-    used: "First React concept checklist and starter template that this project was planned from.",
-    parts: [],
-    url: "", // paste the share link of the Gemini chat here
-  },
 ];
 
 export const techniques = [

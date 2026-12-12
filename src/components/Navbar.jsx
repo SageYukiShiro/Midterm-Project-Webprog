@@ -21,8 +21,8 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-10 border-b border-accent/25 bg-ink/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 px-5 py-3">
-        <Link className="text-lg font-bold no-underline sm:text-xl" to="/" onClick={() => setMenuOpen(false)}>
-          {profile.nickname}&apos;s Portfolio<span className="text-accent-2">.</span>
+        <Link className="min-w-0 flex-1 text-base font-bold no-underline sm:flex-none sm:text-xl md:flex-none" to="/" onClick={() => setMenuOpen(false)}>
+          {profile.legalName}<span className="text-accent-2">.</span>
         </Link>
 
         <div className="flex gap-2 md:order-3">

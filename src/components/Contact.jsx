@@ -20,8 +20,8 @@ function Contact() {
       <p className="lead">Want to contact me or you just have a good book rec: my inbox is open.</p>
 
       <div className="mx-auto mt-10 max-w-md rounded-3xl border border-accent bg-linear-to-br from-lift to-ink-2 p-8 text-center">
-        <img className="mx-auto mb-3 size-28 rounded-full object-cover" src={avatar} alt="Photo of Sage" />
-        <h2 className="text-2xl font-bold">{profile.nickname}</h2>
+        <img className="mx-auto mb-3 size-28 rounded-full object-cover" src={avatar} alt={`Photo of ${profile.legalName}`} />
+        <h2 className="text-2xl font-bold">{profile.legalName}</h2>
         <p className="font-mono text-xs uppercase tracking-widest text-accent-2">{profile.role}</p>
         <ul className="mt-5 text-left">
           {details.map(({ label, value, href }) => (

@@ -11,7 +11,7 @@ function About() {
         <img
           className="mx-auto size-44 animate-float rounded-full object-cover ring-6 ring-accent/15 md:size-60"
           src={avatar}
-          alt="Photo of Sage"
+          alt={`Photo of ${profile.legalName}`}
         />
         <div>
           <p className="eyebrow">0 · The Fool · Student, Writer, Developer</p>
