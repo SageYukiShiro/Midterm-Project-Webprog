@@ -35,7 +35,7 @@ export default function ProjectModal({ project, onClose }) {
   }, [project, onClose]);
 
   if (!project) return null;
-  const { title, image, alt, details, role, tags, links = [], credits = [] } = project;
+  const { title, image, alt, details, role, tags, links = [], credits = [], localOnly, note } = project;
 
   return createPortal(
     <div className="fixed inset-0 z-40 grid animate-rise place-items-center bg-black/75 p-5" onClick={onClose}>
@@ -66,6 +66,10 @@ export default function ProjectModal({ project, onClose }) {
             <summary className="cursor-pointer font-mono text-sm text-accent">Credits for this project</summary>
             <CreditList items={credits} />
           </details>
+        )}
+        {note && <p className="mt-4 font-mono text-xs text-mist">{note}</p>}
+        {localOnly && links.length === 0 && (
+          <p className="mt-4 font-mono text-xs text-mist">Local build: the code isn't public, so this entry is screenshots only.</p>
         )}
         <div className="mt-5 flex flex-wrap gap-3">
           {links.map(({ label, url, demo }) => (

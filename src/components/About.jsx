@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import StatusBadge from "./StatusBadge";
 import withPageTitle from "../hoc/withPageTitle";
 import { profile } from "../data/profile";
+import Certificates from "./Certificates";
 import avatar from "../assets/avatar.jpg";
 
 function About() {
@@ -39,6 +40,11 @@ function About() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="mt-16">
+        <h2 className="heading">Certificates</h2>
+        <Certificates />
       </section>
 
       <section className="mt-16">

@@ -23,6 +23,7 @@ const live = (path) => `${import.meta.env.BASE_URL}live/${path}`;
 export const projects = [
   {
     id: "amorte",
+    localOnly: true,
     credits: [
       { what: "Project management, development, writing, voice direction and game design", by: "Claude Jared Yriarte" },
       { what: "Everything else on the project", by: "Claude Jared Yriarte, almost every other role too" },
@@ -129,6 +130,7 @@ export const projects = [
   },
   {
     id: "ram-sketch",
+    links: [{ label: "View code", url: "https://github.com/SageYukiShiro/Rams-Sketch" }],
     credits: [
       { what: "Screenshot", by: "My own capture of the project" },
     ],
@@ -143,16 +145,17 @@ export const projects = [
   },
   {
     id: "skysurfers",
+    note: "I left this group and handed the project over to my teammates, so the code is theirs now and isn't linked here.",
     credits: [
       { what: "Screenshot", by: "My own capture of the project" },
-      { what: "Project", by: "PBL team project; my part was AI integration and QA" },
+      { what: "Project", by: "PBL team project; my part was AI integration and QA, then handed over to my groupmates when I left the group" },
       { what: "Photos shown in the screenshot", by: "Their original owners" },
     ],
     category: "web",
     title: "SkySurfers Travel & Tours",
     blurb: "A travel agency website, still in development. My main role: AI integration and QA.",
     details:
-      "A website for a travel agency that is still in development. My main role was the AI integration and also the QA.",
+      "A website for a travel agency that is still in development. My main role was the AI integration and also the QA. I later left the group and handed everything over to my groupmates.",
     role: "AI integration and QA",
     image: skysurfers,
     alt: "Screenshot of SkySurfers Travel and Tours",
@@ -160,6 +163,7 @@ export const projects = [
   },
   {
     id: "weltraum-kaiju",
+    localOnly: true,
     credits: [
       { what: "Game and server setup", by: "Claude Jared Yriarte" },
       { what: "Mockup image", by: "My own project material" },
@@ -176,6 +180,7 @@ export const projects = [
   },
   {
     id: "sala",
+    localOnly: true,
     credits: [
       { what: "Screenshot", by: "My own capture of the project" },
       { what: "Project", by: "PEMBEDS group project" },
@@ -191,6 +196,7 @@ export const projects = [
   },
   {
     id: "dreamer",
+    localOnly: true,
     credits: [
       { what: "Story and worldbuilding", by: "Claude Jared Yriarte" },
       { what: "Map image", by: "Source or tool not yet recorded" },
