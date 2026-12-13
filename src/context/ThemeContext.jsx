@@ -1,20 +1,9 @@
-import { createContext, useContext, useEffect, useMemo, useReducer } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 
 const STORAGE_KEY = "portfolio-theme";
 const THEMES = ["dusk", "dawn"];
 
 export const ThemeContext = createContext(null);
-
-function themeReducer(state, action) {
-  switch (action.type) {
-    case "TOGGLE":
-      return { theme: state.theme === "dusk" ? "dawn" : "dusk" };
-    case "SET":
-      return THEMES.includes(action.theme) ? { theme: action.theme } : state;
-    default:
-      return state;
-  }
-}
 
 // Storage can throw (private windows, blocked cookies), so every access is wrapped.
 function readStoredTheme() {
@@ -27,24 +16,25 @@ function readStoredTheme() {
 }
 
 export function ThemeProvider({ children }) {
-  const [state, dispatch] = useReducer(themeReducer, undefined, () => ({ theme: readStoredTheme() }));
+  // useState reads the saved choice once, on first render, so a refresh keeps it.
+  const [theme, setTheme] = useState(readStoredTheme);
 
-  // The theme is a data-theme attribute on <html>; global.css swaps the color tokens.
+  // Whenever the theme changes: tag <html> (the CSS color tokens follow it) and save it.
   useEffect(() => {
-    document.documentElement.dataset.theme = state.theme;
+    document.documentElement.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", state.theme === "dusk" ? "#120826" : "#f6efff");
+      ?.setAttribute("content", theme === "dusk" ? "#120826" : "#f6efff");
     try {
-      localStorage.setItem(STORAGE_KEY, state.theme);
+      localStorage.setItem(STORAGE_KEY, theme);
     } catch {
       /* ignore: the theme still works for this visit */
     }
-  }, [state.theme]);
+  }, [theme]);
 
   const value = useMemo(
-    () => ({ theme: state.theme, toggle: () => dispatch({ type: "TOGGLE" }) }),
-    [state.theme],
+    () => ({ theme, toggle: () => setTheme((current) => (current === "dusk" ? "dawn" : "dusk")) }),
+    [theme],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
