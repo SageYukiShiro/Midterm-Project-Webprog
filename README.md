@@ -31,5 +31,3 @@ Repository **Settings > Pages > Source: GitHub Actions**, then push to `main`.
 3. **Project settings > Your apps > Web**: copy `projectId` and `apiKey` into `src/data/guestbookConfig.js`.
 4. Commit and push.
 
-## Optional mirror on Vercel
-Import this repository on vercel.com. The Vite preset needs no extra settings.
